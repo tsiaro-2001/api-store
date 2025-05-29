@@ -57,6 +57,20 @@ public class ProductController {
         return ResponseEntity.ok(product);
     }
 
+    @DeleteMapping("/product/{id}")
+    public ResponseEntity deleteProduct(@PathVariable Long id) {
+        // Logic to delete the product
+        Optional<Product> product = productRepository.findById(id);
+
+        if (product.isPresent()) {
+            productRepository.delete(product.get());
+            return ResponseEntity.ok().build();
+        } else {
+            return ResponseEntity.notFound().build();
+            //throw new RuntimeException("Product not found");
+        }
+    }
+
     @PatchMapping("/product/{id}")
     public ResponseEntity updateProduct(@RequestBody ProductRequest productRequest, @PathVariable Long id) {
         // Logic to update the product
