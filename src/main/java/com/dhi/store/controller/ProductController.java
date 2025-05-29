@@ -47,9 +47,8 @@ public class ProductController {
     @RequestMapping("/product/{id}")
     public ResponseEntity getProductById(@PathVariable Long id) {
 
-        //Optional<ProductDto> product = productService.getProductById(id);
+        Optional<Product> product = productRepository.findById(id);
 
-        Optional<ProductDto> product = null;
 
         if (product.isEmpty()) {
             return ResponseEntity.notFound().build();
