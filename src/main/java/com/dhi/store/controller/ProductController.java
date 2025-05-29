@@ -2,7 +2,10 @@ package com.dhi.store.controller;
 
 import com.dhi.store.dtos.ProductDto;
 import com.dhi.store.dtos.ProductRequest;
+import com.dhi.store.entities.Product;
+import com.dhi.store.repository.ProductRepository;
 import com.dhi.store.service.product.IProductService;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,9 +18,12 @@ import java.util.Optional;
 public class ProductController {
 
     IProductService productService;
+    private final ProductRepository productRepository;
 
-    public ProductController(IProductService productService) {
+    public ProductController(IProductService productService,
+                             ProductRepository productRepository) {
         this.productService = productService;
+        this.productRepository = productRepository;
     }
 
     @GetMapping("/product")
@@ -28,10 +34,13 @@ public class ProductController {
     }
 
     @PostMapping("/product")
-    public  ResponseEntity createProduct(ProductRequest productRequest) {
+    public ResponseEntity createProduct(@RequestBody @NotNull ProductRequest productRequest, @RequestHeader("Authorization") String authorization) {
+        String test = "test for debugin";
+        System.out.println(productRequest);
 
+        System.out.println("Authorization: " + authorization);
 
-        productService.postProduct(productRequest);
+        //productService.postProduct(productRequest);
         return ResponseEntity.ok("Product created successfully");
     }
 
@@ -49,4 +58,24 @@ public class ProductController {
         return ResponseEntity.ok(product);
     }
 
+    @PatchMapping("/product/{id}")
+    public ResponseEntity updateProduct(@RequestBody ProductRequest productRequest, @PathVariable Long id) {
+        // Logic to update the product
+        Optional<Product> product = productRepository.findById(id);
+
+        if (product.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+
+        // Update the product with the new details from productRequest
+        Product existingProduct = product.get();
+        existingProduct.setName(productRequest.getName());
+        existingProduct.setDescription(productRequest.getDescription());
+        existingProduct.setPrice(productRequest.getPrice());
+        existingProduct.setCategoryID(productRequest.getCategoryID());
+
+        productRepository.save(existingProduct);
+        return ResponseEntity.ok().build();
+
+    }
 }
