@@ -1,16 +1,13 @@
 package com.dhi.store.service.product;
 
-import com.dhi.store.dtos.ProductDto;
-import com.dhi.store.dtos.ProductRequest;
-import com.dhi.store.entities.Product;
+import com.dhi.store.dtos.product.ProductDto;
+import com.dhi.store.dtos.product.ProductRequest;
 import com.dhi.store.mappers.ProductMapper;
 import com.dhi.store.repository.ProductRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
-import java.util.function.Function;
 
 
 @Service

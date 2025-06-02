@@ -1,9 +1,8 @@
 package com.dhi.store.mappers;
 
-import com.dhi.store.dtos.ProductDto;
-import com.dhi.store.dtos.ProductRequest;
+import com.dhi.store.dtos.product.ProductDto;
+import com.dhi.store.dtos.product.ProductRequest;
 import com.dhi.store.entities.Product;
-import org.mapstruct.Builder;
 import org.mapstruct.Mapper;
 
 

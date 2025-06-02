@@ -1,8 +1,7 @@
-package com.dhi.store.dtos;
+package com.dhi.store.dtos.product;
 
 
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -10,6 +9,7 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+
 public class ProductDto {
     private String name;
     private Double price;

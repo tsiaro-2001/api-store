@@ -1,4 +1,4 @@
-package com.dhi.store.dtos;
+package com.dhi.store.dtos.user;
 
 
 import lombok.AllArgsConstructor;
@@ -12,5 +12,4 @@ public class UserDto {
     private String name;
     private String mail;
     private Double fileLength;
-
 }

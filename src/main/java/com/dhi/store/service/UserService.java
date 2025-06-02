@@ -1,12 +1,14 @@
 package com.dhi.store.service;
 
 
-import com.dhi.store.dtos.UserDto;
+import com.dhi.store.dtos.user.UserDto;
+import com.dhi.store.dtos.user.UserRequest;
 import com.dhi.store.entities.User;
 import com.dhi.store.mappers.UserMapper;
 import com.dhi.store.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Sort;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -35,8 +37,21 @@ public class UserService {
     // map(user -> userMapper.toDto(user))
 
     @Transactional
-    public void createUser(User user){
+    public ResponseEntity createUser(UserRequest request){
+        if(request == null){
+            return ResponseEntity.badRequest().body("Invalid user data");
+        }
+
+        User user = User.builder()
+                .name(request.getName())
+                .mail(request.getMail())
+                .fileLength(request.getFileLength())
+                .password(request.getPassword())
+                .build();
+
         userRepository.save(user);
+
+        return ResponseEntity.ok().build();
     }
 
 

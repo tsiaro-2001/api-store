@@ -1,13 +1,12 @@
 package com.dhi.store.controller;
 
-import com.dhi.store.dtos.UserDto;
+import com.dhi.store.dtos.user.UserDto;
+import com.dhi.store.dtos.user.UserRequest;
 import com.dhi.store.model.ApiResponse;
-import com.dhi.store.model.UserRequest;
 import com.dhi.store.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import com.dhi.store.entities.User;
-
 import java.util.List;
 
 @RestController
@@ -32,35 +31,9 @@ public class UserController {
     }
 
     @PostMapping("/users")
-    public ApiResponse createUser(String name, String mail, Double fileLength, String password) {
-        User user = new User();
-        user.setName(name);
-        user.setMail(mail);
-        user.setPassword(password);
-        user.setFileLength(fileLength);
-        userService.createUser(user);
-
-
-        System.out.println("User created: " + name + ", Email: " + mail + ", File Length: " + fileLength);
-
-        ApiResponse apiResponse = new ApiResponse();
-        apiResponse.setCode(200);
-        apiResponse.setMessage("User created successfully");
-        return apiResponse;
+    public ResponseEntity createUser(@Valid @RequestBody UserRequest userRequest) {
+       return userService.createUser(userRequest);
     }
 
-    @PostMapping("test/users")
-    public ResponseEntity createUserTest(UserRequest userReq) {
-        User user = new User();
-        user.setName(userReq.getName());
-        user.setMail(userReq.getMail());
-        user.setPassword(userReq.getPassword());
-        user.setFileLength(userReq.getFileLength());
-        userService.createUser(user);
 
-        ApiResponse apiResponse = new ApiResponse();
-        apiResponse.setCode(200);
-        apiResponse.setMessage("User created successfully");
-        return ResponseEntity.ok(apiResponse);
-    }
 }
