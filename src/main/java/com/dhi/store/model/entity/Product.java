@@ -1,4 +1,4 @@
-package com.dhi.store.entities;
+package com.dhi.store.model.entity;
 
 
 import jakarta.persistence.*;

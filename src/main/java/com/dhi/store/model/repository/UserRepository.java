@@ -1,8 +1,7 @@
-package com.dhi.store.repository;
+package com.dhi.store.model.repository;
 
-import com.dhi.store.entities.User;
+import com.dhi.store.model.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.repository.CrudRepository;
 
 public interface UserRepository extends JpaRepository<User, Long> {
 }

@@ -1,4 +1,4 @@
-package com.dhi.store.dtos.product;
+package com.dhi.store.model.dtos.product;
 
 
 import jakarta.validation.constraints.NotBlank;

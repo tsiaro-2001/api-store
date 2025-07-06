@@ -1,7 +1,7 @@
 package com.dhi.store.service.product;
 
-import com.dhi.store.dtos.product.ProductDto;
-import com.dhi.store.dtos.product.ProductRequest;
+import com.dhi.store.model.dtos.product.ProductDto;
+import com.dhi.store.model.dtos.product.ProductRequest;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package com.dhi.store.dtos.user;
+package com.dhi.store.model.dtos.user;
 
 
 import jakarta.validation.constraints.Email;

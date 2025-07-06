@@ -1,12 +1,13 @@
 package com.dhi.store.controller;
 
-import com.dhi.store.dtos.user.UserDto;
-import com.dhi.store.dtos.user.UserRequest;
+import com.dhi.store.model.dtos.user.UserDto;
+import com.dhi.store.model.dtos.user.UserRequest;
 import com.dhi.store.model.ApiResponse;
 import com.dhi.store.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController
@@ -24,9 +25,12 @@ public class UserController {
 
         List<UserDto> users = userService.getUser(sort);
 
-        ApiResponse apiResponse = new ApiResponse();
-        apiResponse.setCode(200);
-        apiResponse.setMessage("User created successfully");
+        ApiResponse apiResponse = ApiResponse.builder()
+                .code(200)
+                .message("User created successfully")
+                .build();
+        //apiResponse.setCode(200);
+        //apiResponse.setMessage("User created successfully");
         return users;
     }
 
@@ -34,6 +38,5 @@ public class UserController {
     public ResponseEntity createUser(@Valid @RequestBody UserRequest userRequest) {
        return userService.createUser(userRequest);
     }
-
 
 }

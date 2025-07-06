@@ -1,9 +1,9 @@
 package com.dhi.store.service.product;
 
-import com.dhi.store.dtos.product.ProductDto;
-import com.dhi.store.dtos.product.ProductRequest;
+import com.dhi.store.model.dtos.product.ProductDto;
+import com.dhi.store.model.dtos.product.ProductRequest;
 import com.dhi.store.mappers.ProductMapper;
-import com.dhi.store.repository.ProductRepository;
+import com.dhi.store.model.repository.ProductRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -24,12 +24,13 @@ public class ProductService implements IProductService {
         if (!sort.equals("category"))
             sort = "name";
 
-
         return productRepository
                 .findAll()
                 .stream()
-                .map(productMapper::toDto)
+                .map(product -> new ProductDto(product.getName(), product.getPrice(), product.getCategoryID()))
                 .toList();
+                //.map(productMapper::toDto)
+
     }
 
     @Override

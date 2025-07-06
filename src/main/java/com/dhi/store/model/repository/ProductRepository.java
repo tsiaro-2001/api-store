@@ -1,6 +1,6 @@
-package com.dhi.store.repository;
+package com.dhi.store.model.repository;
 
-import com.dhi.store.entities.Product;
+import com.dhi.store.model.entity.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
