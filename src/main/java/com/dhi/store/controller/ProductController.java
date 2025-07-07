@@ -44,14 +44,10 @@ public class ProductController {
 
     @RequestMapping("/product/{id}")
     public ResponseEntity getProductById(@PathVariable Long id) {
-
-        Optional<Product> product = productRepository.findById(id);
-
-
+        Optional<ProductDto> product = productService.getProductById(id);
         if (product.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
-
         return ResponseEntity.ok(product);
     }
 
@@ -70,22 +66,10 @@ public class ProductController {
 
     @PatchMapping("/product/{id}")
     public ResponseEntity updateProduct(@RequestBody ProductRequest productRequest, @PathVariable Long id) {
-        // Logic to update the product
-        Optional<Product> product = productRepository.findById(id);
-
+        Optional<ProductDto> product= productService.updateProduct(id, productRequest);
         if (product.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
-
-        // Update the product with the new details from productRequest
-        Product existingProduct = product.get();
-        existingProduct.setName(productRequest.getName());
-        existingProduct.setDescription(productRequest.getDescription());
-        existingProduct.setPrice(productRequest.getPrice());
-        existingProduct.setCategoryID(productRequest.getCategoryID());
-
-        productRepository.save(existingProduct);
-        return ResponseEntity.ok().build();
-
+        return ResponseEntity.ok(product);
     }
 }
