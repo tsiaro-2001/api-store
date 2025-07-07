@@ -10,7 +10,7 @@ public interface IProductService {
     public List<ProductDto> listProducts(String sort);
 
 
-    public void postProduct(ProductRequest product);
+    public void createProduct(ProductRequest product);
 
     //public Optional<ProductDto> getProductById(Long id);
 }

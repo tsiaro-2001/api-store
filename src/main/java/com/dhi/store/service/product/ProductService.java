@@ -1,23 +1,19 @@
 package com.dhi.store.service.product;
 
+import com.dhi.store.mappers.IProductMapper;
 import com.dhi.store.model.dtos.product.ProductDto;
 import com.dhi.store.model.dtos.product.ProductRequest;
-import com.dhi.store.mappers.ProductMapper;
 import com.dhi.store.model.repository.ProductRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 
 
 @Service
 @AllArgsConstructor
 public class ProductService implements IProductService {
-
     private final ProductRepository productRepository;
-    private final ProductMapper productMapper;
-
-
+    private final IProductMapper productMapper;
 
     @Override
     public List<ProductDto> listProducts(String sort) {
@@ -27,14 +23,17 @@ public class ProductService implements IProductService {
         return productRepository
                 .findAll()
                 .stream()
-                .map(product -> new ProductDto(product.getName(), product.getPrice(), product.getCategoryID()))
+                .map(productMapper::toDto)
                 .toList();
                 //.map(productMapper::toDto)
 
     }
 
     @Override
-    public void postProduct(ProductRequest product) {
+    public void createProduct(ProductRequest product) {
+        if (product == null) {
+            throw new IllegalArgumentException("Invalid product data");
+        }
         productRepository.save(productMapper.toDao(product));
     }
 

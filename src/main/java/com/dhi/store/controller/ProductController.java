@@ -35,12 +35,10 @@ public class ProductController {
 
     @PostMapping("/product")
     public ResponseEntity createProduct(@RequestBody @NotNull ProductRequest productRequest, @RequestHeader("Authorization") String authorization) {
-        String test = "test for debugin";
-        System.out.println(productRequest);
+        productService.createProduct(productRequest);
 
         System.out.println("Authorization: " + authorization);
 
-        //productService.postProduct(productRequest);
         return ResponseEntity.ok("Product created successfully");
     }
 
@@ -67,7 +65,6 @@ public class ProductController {
             return ResponseEntity.ok().build();
         } else {
             return ResponseEntity.notFound().build();
-            //throw new RuntimeException("Product not found");
         }
     }
 
